@@ -1,0 +1,359 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rye&family=Libre+Baskerville:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+
+.tw[data-theme="dark"]{
+  --bg0:#110A04;--bg1:#1C1108;--bg2:#2C1A0E;--bg3:#3D2410;
+  --bg4:#4A2E15;--border1:#3D2410;--border2:#5C3D1E;--border3:#B8860B;
+  --gold:#DAA520;--gold2:#C8A96E;--gold3:#F5D78E;
+  --muted:#7A6040;--muted2:#5C3D1E;--text1:#F5E6C8;
+  --danger-bg:#3D1010;--danger-border:#5C2020;--danger-text:#C06060;
+  --del-bg:#3D1010;--del-border:#5C2020;--del-text:#C06060;
+  --ledger-cat:#1C1108;--input-bg:#1C1108;
+}
+.tw[data-theme="light"]{
+  --bg0:#F5EDD8;--bg1:#FDF6E3;--bg2:#F0E4C0;--bg3:#E0CC96;
+  --bg4:#D4B86A;--border1:#D4B86A;--border2:#B8960A;--border3:#8B6914;
+  --gold:#7A5A00;--gold2:#5C4400;--gold3:#3D2C00;
+  --muted:#8B7040;--muted2:#C8A96E;--text1:#3D2C00;
+  --danger-bg:#FDE8E8;--danger-border:#E8A0A0;--danger-text:#A03030;
+  --del-bg:#FDE8E8;--del-border:#E8A0A0;--del-text:#A03030;
+  --ledger-cat:#F0E4C0;--input-bg:#FDF6E3;
+}
+
+.tw{font-family:'Libre Baskerville',serif;border-radius:12px;overflow:hidden;padding-bottom:24px;background:var(--bg1);transition:background 0.3s,color 0.3s}
+.tw-hdr{background:var(--bg0);padding:16px 22px 14px;border-bottom:2px solid var(--border3);display:flex;align-items:center;gap:14px}
+.tw-logo{width:44px;height:44px;border-radius:50%;border:2px solid var(--border3);background:var(--bg1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tw-logo i{font-size:22px;color:var(--gold)}
+.tw-hdr-mid{flex:1}
+.tw-title{font-family:'Rye',serif;color:var(--gold);font-size:22px;letter-spacing:2px;line-height:1}
+.tw-sub{font-size:9px;color:var(--muted);letter-spacing:1.5px;margin-top:3px;text-transform:uppercase}
+
+.tw-toggle-wrap{display:flex;align-items:center;gap:8px}
+.tw-toggle-label{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tw-toggle{position:relative;width:44px;height:24px;flex-shrink:0}
+.tw-toggle input{opacity:0;width:0;height:0;position:absolute}
+.tw-slider{position:absolute;inset:0;background:var(--bg3);border-radius:24px;border:1px solid var(--border2);cursor:pointer;transition:background 0.3s}
+.tw-slider::before{content:'';position:absolute;width:18px;height:18px;left:2px;top:2px;background:var(--gold);border-radius:50%;transition:transform 0.3s}
+.tw-toggle input:checked + .tw-slider{background:var(--bg2)}
+.tw-toggle input:checked + .tw-slider::before{transform:translateX(20px)}
+.tw-sun{font-size:13px;color:var(--gold)}
+.tw-moon{font-size:13px;color:var(--muted)}
+
+.tw-tabs{display:flex;overflow-x:auto;padding:12px 18px 0;gap:5px;border-bottom:1px solid var(--border1);background:var(--bg1)}
+.tw-tabs::-webkit-scrollbar{display:none}
+.tw-tab{padding:6px 13px;border-radius:7px 7px 0 0;border:1px solid var(--border1);border-bottom:none;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--muted);background:var(--bg1);transition:all 0.15s;letter-spacing:0.3px}
+.tw-tab:hover{color:var(--gold2);border-color:var(--border2)}
+.tw-tab.act{background:var(--bg2);color:var(--gold);border-color:var(--border3)}
+
+.tw-panel{display:none;padding:14px 18px}
+.tw-panel.show{display:block}
+.tw-cat-label{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.tw-cat-label::after{content:'';flex:1;height:1px;background:var(--border1)}
+
+.tw-plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.tw-card{background:var(--bg2);border:1.5px solid var(--border1);border-radius:9px;padding:11px 10px 10px;cursor:pointer;position:relative;transition:border-color 0.15s,background 0.15s,transform 0.1s;user-select:none}
+.tw-card:hover{border-color:var(--border2);background:var(--bg3);transform:translateY(-1px)}
+.tw-card.sel{background:var(--bg3);border-color:var(--gold);transform:translateY(-1px)}
+.tw-chk{position:absolute;top:6px;right:6px;width:15px;height:15px;border-radius:50%;border:1.5px solid var(--border2);background:var(--bg0);display:flex;align-items:center;justify-content:center}
+.tw-card.sel .tw-chk{background:var(--gold);border-color:var(--gold)}
+.tw-chk i{font-size:9px;color:transparent}
+.tw-card.sel .tw-chk i{color:var(--bg0)}
+.tw-card-ico{font-size:24px;display:block;margin-bottom:5px}
+.tw-card-nm{font-size:11px;font-weight:700;color:var(--gold2);line-height:1.3;margin-bottom:4px;min-height:26px}
+.tw-card.sel .tw-card-nm{color:var(--gold3)}
+.tw-card-px{display:inline-block;background:var(--bg0);border:1px solid var(--border1);border-radius:4px;padding:2px 6px;font-size:10px;font-weight:700;color:var(--gold)}
+.tw-del-btn{position:absolute;bottom:6px;right:6px;width:17px;height:17px;border-radius:4px;background:var(--del-bg);border:1px solid var(--del-border);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity 0.15s;z-index:2}
+.tw-card:hover .tw-del-btn{opacity:1}
+.tw-del-btn i{font-size:10px;color:var(--del-text);pointer-events:none}
+
+.tw-add-btn{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;width:100%;padding:8px;background:var(--bg2);border:1.5px dashed var(--border2);border-radius:8px;color:var(--muted);font-family:'Libre Baskerville',serif;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:0.5px;transition:all 0.15s}
+.tw-add-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--bg3)}
+.tw-add-btn i{font-size:14px}
+
+.tw-modal-backdrop{display:none;position:absolute;inset:0;background:rgba(0,0,0,0.55);z-index:20;align-items:center;justify-content:center;border-radius:12px}
+.tw-modal-backdrop.open{display:flex}
+.tw-modal{background:var(--bg1);border:1.5px solid var(--border3);border-radius:10px;padding:18px;width:90%;max-width:360px}
+.tw-modal-title{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.tw-modal-title i{font-size:14px;color:var(--gold)}
+.tw-form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tw-form-row3{display:grid;grid-template-columns:80px 1fr;gap:8px;margin-bottom:8px}
+.tw-field{display:flex;flex-direction:column;gap:3px}
+.tw-field label{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tw-finput{background:var(--input-bg);border:1px solid var(--border2);border-radius:5px;padding:7px 9px;font-family:'Libre Baskerville',serif;font-size:12px;color:var(--text1);outline:none;width:100%;transition:border-color 0.15s}
+.tw-finput:focus{border-color:var(--gold)}
+.tw-finput::placeholder{color:var(--muted2)}
+select.tw-finput option{background:var(--bg1);color:var(--text1)}
+.tw-modal-btns{display:flex;gap:8px;margin-top:12px}
+.tw-save-btn{flex:2;background:var(--bg3);border:1.5px solid var(--border3);border-radius:6px;padding:9px;color:var(--gold);font-family:'Libre Baskerville',serif;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.15s}
+.tw-save-btn:hover{background:var(--bg4)}
+.tw-cancel-btn{flex:1;background:var(--bg2);border:1.5px solid var(--border1);border-radius:6px;padding:9px;color:var(--muted);font-family:'Libre Baskerville',serif;font-size:12px;cursor:pointer;transition:all 0.15s}
+.tw-cancel-btn:hover{border-color:var(--border2);color:var(--gold2)}
+
+.tw-divider{margin:0 18px;border:none;border-top:1px solid var(--border1)}
+.tw-ledger-wrap{margin:14px 18px 0}
+.tw-sec-label{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.tw-sec-label i{font-size:13px;color:var(--gold)}
+.tw-ledger{background:var(--bg0);border:1.5px solid var(--border1);border-radius:10px;overflow:hidden}
+.tw-lhd{display:grid;grid-template-columns:1fr 105px 75px 90px;gap:6px;padding:7px 12px;background:var(--bg1);border-bottom:1px solid var(--border1)}
+.tw-lhd span{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-weight:700}
+.tw-lrow{display:grid;grid-template-columns:1fr 105px 75px 90px;gap:6px;padding:7px 12px;align-items:center;border-bottom:1px solid var(--bg1)}
+.tw-lrow:last-child{border-bottom:none}
+.tw-lcat{padding:4px 12px;background:var(--ledger-cat);font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--bg1);display:flex;align-items:center;gap:5px}
+.tw-item-nm{font-size:11px;color:var(--gold2);font-weight:700;display:flex;align-items:center;gap:5px}
+.tw-ninput{background:var(--input-bg);border:1px solid var(--border1);border-radius:4px;padding:5px 6px;font-family:'Libre Baskerville',serif;font-size:11px;color:var(--gold);width:100%;text-align:center;outline:none;-moz-appearance:textfield;transition:border-color 0.15s}
+.tw-ninput::-webkit-inner-spin-button,.tw-ninput::-webkit-outer-spin-button{-webkit-appearance:none}
+.tw-ninput:focus{border-color:var(--gold)}
+.tw-rtotal{font-size:12px;font-weight:700;color:var(--gold);text-align:right}
+.tw-ledger-empty{padding:18px;text-align:center;font-size:11px;color:var(--muted2);font-style:italic}
+
+.tw-grand{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;margin:0 18px;background:var(--bg2);border:1.5px solid var(--border2);border-top:2px solid var(--border3);border-radius:0 0 10px 10px}
+.tw-grand-lbl{font-family:'Rye',serif;color:var(--gold2);font-size:13px;letter-spacing:1px}
+.tw-grand-amt{font-family:'Rye',serif;color:var(--gold);font-size:24px}
+
+.tw-actions{display:flex;gap:8px;padding:12px 18px 0}
+.tw-btn{flex:1;background:var(--bg2);border:1.5px solid var(--border1);border-radius:7px;padding:8px;color:var(--gold2);font-family:'Libre Baskerville',serif;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:all 0.15s;font-weight:700}
+.tw-btn:hover{background:var(--bg3);border-color:var(--border2);transform:translateY(-1px)}
+.tw-btn.danger{border-color:var(--danger-border);color:var(--danger-text)}
+.tw-btn.danger:hover{background:var(--danger-bg)}
+
+.tw-toast{position:absolute;top:12px;right:12px;background:var(--bg3);border:1.5px solid var(--border3);border-radius:7px;padding:7px 12px;font-size:11px;color:var(--gold);opacity:0;pointer-events:none;transition:opacity 0.3s;z-index:30}
+.tw-toast.show{opacity:1}
+.tw-wrap{position:relative}
+</style>
+
+<h2 class="sr-only">Tinker Wagon — คำนวนราคาสินค้าพร้อมแบ่งหมวดหมู่ มีโหมดสว่างและมืด</h2>
+
+<div class="tw-wrap">
+<div class="tw-toast" id="toast"></div>
+<div class="tw-modal-backdrop" id="modalBackdrop">
+  <div class="tw-modal">
+    <div class="tw-modal-title"><i class="ti ti-plus" aria-hidden="true"></i>เพิ่มสินค้าใหม่</div>
+    <div class="tw-form-row3">
+      <div class="tw-field"><label>ไอคอน</label>
+        <select class="tw-finput" id="m_ico"></select></div>
+      <div class="tw-field"><label>ชื่อสินค้า</label>
+        <input class="tw-finput" id="m_nm" placeholder="เช่น ปลานิล"/></div>
+    </div>
+    <div class="tw-form-row">
+      <div class="tw-field"><label>ราคา (฿)</label>
+        <input class="tw-finput" type="number" min="0" id="m_px" placeholder="0"/></div>
+      <div class="tw-field"><label>หมวดหมู่</label>
+        <select class="tw-finput" id="m_cat"></select></div>
+    </div>
+    <div class="tw-modal-btns">
+      <button class="tw-cancel-btn" onclick="closeModal()">ยกเลิก</button>
+      <button class="tw-save-btn" onclick="saveProduct()"><i class="ti ti-device-floppy" aria-hidden="true"></i>บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<div class="tw" id="tw" data-theme="dark">
+  <div class="tw-hdr">
+    <div class="tw-logo"><i class="ti ti-horse-toy" aria-hidden="true"></i></div>
+    <div class="tw-hdr-mid">
+      <div class="tw-title">Tinker Wagon</div>
+      <div class="tw-sub">ร้านค้าสินค้าเบ็ดเตล็ด · คำนวนราคาขาย</div>
+    </div>
+    <div class="tw-toggle-wrap">
+      <span class="tw-moon" aria-hidden="true">🌙</span>
+      <label class="tw-toggle" aria-label="สลับโหมดสว่าง/มืด">
+        <input type="checkbox" id="themeToggle" onchange="toggleTheme()"/>
+        <span class="tw-slider"></span>
+      </label>
+      <span class="tw-sun" aria-hidden="true">☀️</span>
+    </div>
+  </div>
+
+  <div class="tw-tabs" id="tabs"></div>
+  <div id="panels"></div>
+
+  <hr class="tw-divider">
+
+  <div class="tw-ledger-wrap">
+    <div class="tw-sec-label"><i class="ti ti-file-invoice" aria-hidden="true"></i>บัญชีการขาย</div>
+    <div class="tw-ledger" id="ledger"></div>
+  </div>
+  <div style="margin:0 18px">
+    <div class="tw-grand">
+      <span class="tw-grand-lbl">ยอดเงินที่ต้องรับ</span>
+      <span class="tw-grand-amt" id="grandTotal">฿ 0</span>
+    </div>
+  </div>
+  <div class="tw-actions">
+    <button class="tw-btn" onclick="selectAll()"><i class="ti ti-checks" aria-hidden="true"></i>เลือกทั้งหมด</button>
+    <button class="tw-btn" onclick="clearQtys()"><i class="ti ti-eraser" aria-hidden="true"></i>ล้างจำนวน</button>
+    <button class="tw-btn danger" onclick="resetAll()"><i class="ti ti-refresh" aria-hidden="true"></i>รีเซ็ต</button>
+  </div>
+</div>
+</div>
+
+<script>
+const CATS = [
+  {id:'fish',  label:'ประมง',       icon:'🎣'},
+  {id:'food',  label:'อาหาร',       icon:'🍽️'},
+  {id:'drink', label:'น้ำแรง',      icon:'🥤'},
+  {id:'farm',  label:'ผลผลิตเกษตร', icon:'🌾'},
+  {id:'other', label:'อื่นๆ',       icon:'📦'},
+];
+
+const EMOS = ['🎣','🏆','🍲','🍔','🥛','🥤','🍯','🌿','🌾','📦','🛒','⚡','🐟','🦐','🌽','🥩','🫙','🧂','🍃','🌊'];
+
+let products = [
+  {id:'p1',cat:'fish', icon:'🎣',name:'เหยื่อปลากระชัง',      price:2500},
+  {id:'p2',cat:'fish', icon:'🏆',name:'เหยื่อปลากระชังขั้นสูง',price:4500},
+  {id:'p3',cat:'drink',icon:'🧃',name:'น้ำหวาน',               price:350},
+  {id:'p4',cat:'drink',icon:'🍯',name:'น้ำหวานเข้มข้น',        price:730},
+  {id:'p5',cat:'farm', icon:'🌿',name:'ฝ้าย',                  price:33},
+  {id:'p6',cat:'drink',icon:'🥛',name:'น้ำนมข้าว',             price:250},
+  {id:'p7',cat:'drink',icon:'🥤',name:'น้ำอ้อย',               price:130},
+  {id:'p8',cat:'food', icon:'🍲',name:'สตูว์เนื้อ',            price:250},
+  {id:'p9',cat:'food', icon:'🍔',name:'แฮมเบอเกอร์',           price:350},
+];
+
+let sel=new Set(), prices={}, qtys={}, curTab='fish', pid=100, pendingCat='fish';
+products.forEach(p=>{prices[p.id]=p.price;qtys[p.id]=0;});
+
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),1800);
+}
+
+function toggleTheme(){
+  const tw=document.getElementById('tw');
+  tw.setAttribute('data-theme', document.getElementById('themeToggle').checked?'light':'dark');
+}
+
+function openModal(cat){
+  pendingCat=cat;
+  const ico=document.getElementById('m_ico');
+  ico.innerHTML=EMOS.map(e=>`<option value="${e}">${e}</option>`).join('');
+  const catSel=document.getElementById('m_cat');
+  catSel.innerHTML=CATS.map(c=>`<option value="${c.id}"${c.id===cat?' selected':''}>${c.icon} ${c.label}</option>`).join('');
+  document.getElementById('m_nm').value='';
+  document.getElementById('m_px').value='';
+  document.getElementById('modalBackdrop').classList.add('open');
+  setTimeout(()=>document.getElementById('m_nm').focus(),50);
+}
+
+function closeModal(){
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+function saveProduct(){
+  const ico=document.getElementById('m_ico').value;
+  const nm=document.getElementById('m_nm').value.trim();
+  const px=parseFloat(document.getElementById('m_px').value)||0;
+  const cat=document.getElementById('m_cat').value;
+  if(!nm){toast('⚠ กรุณากรอกชื่อสินค้า');return;}
+  const np={id:'pc'+(pid++),cat,icon:ico,name:nm,price:px};
+  products.push(np);prices[np.id]=px;qtys[np.id]=0;
+  closeModal();
+  curTab=cat;
+  renderTabs();renderPanels();renderLedger();
+  toast('✓ เพิ่ม "'+nm+'" แล้ว');
+}
+
+function renderTabs(){
+  const used=new Set(products.map(p=>p.cat));
+  const list=CATS.filter(c=>used.has(c.id)||['fish','food','drink','farm'].includes(c.id));
+  document.getElementById('tabs').innerHTML=list.map(c=>
+    `<div class="tw-tab${curTab===c.id?' act':''}" onclick="switchTab('${c.id}')">${c.icon} ${c.label}</div>`
+  ).join('');
+}
+
+function switchTab(id){curTab=id;renderTabs();renderPanels();}
+
+function renderPanels(){
+  const allCats=CATS.filter(c=>['fish','food','drink','farm','other'].includes(c.id));
+  let html='';
+  allCats.forEach(cat=>{
+    if(curTab!==cat.id) return;
+    const items=products.filter(p=>p.cat===cat.id);
+    html+=`<div class="tw-panel show">`;
+    if(items.length){
+      html+='<div class="tw-plist">'+items.map(cardHTML).join('')+'</div>';
+    } else {
+      html+='<div style="text-align:center;padding:16px;font-size:11px;color:var(--muted2);font-style:italic">ยังไม่มีสินค้าในหมวดนี้</div>';
+    }
+    html+=`<button class="tw-add-btn" onclick="openModal('${cat.id}')"><i class="ti ti-plus" aria-hidden="true"></i>เพิ่มสินค้า</button>`;
+    html+='</div>';
+  });
+  document.getElementById('panels').innerHTML=html;
+}
+
+function cardHTML(p){
+  return `<div class="tw-card${sel.has(p.id)?' sel':''}" onclick="toggle('${p.id}')">
+    <div class="tw-chk"><i class="ti ti-check"></i></div>
+    <span class="tw-card-ico">${p.icon}</span>
+    <div class="tw-card-nm">${p.name}</div>
+    <span class="tw-card-px">฿${p.price.toLocaleString()}</span>
+    <div class="tw-del-btn" onclick="delProduct(event,'${p.id}')"><i class="ti ti-trash"></i></div>
+  </div>`;
+}
+
+function delProduct(e,id){
+  e.stopPropagation();
+  const p=products.find(x=>x.id===id);if(!p)return;
+  products=products.filter(x=>x.id!==id);
+  sel.delete(id);delete prices[id];delete qtys[id];
+  renderTabs();renderPanels();renderLedger();
+  toast('🗑 ลบ "'+p.name+'" แล้ว');
+}
+
+function toggle(id){
+  sel.has(id)?sel.delete(id):sel.add(id);
+  renderPanels();renderLedger();
+}
+
+function renderLedger(){
+  const active=products.filter(p=>sel.has(p.id));
+  const ledger=document.getElementById('ledger');
+  if(!active.length){
+    ledger.innerHTML='<div class="tw-ledger-empty">— เลือกสินค้าด้านบนเพื่อเริ่มบัญชี —</div>';
+    document.getElementById('grandTotal').textContent='฿ 0';
+    return;
+  }
+  const byCat={};
+  active.forEach(p=>{if(!byCat[p.cat])byCat[p.cat]=[];byCat[p.cat].push(p);});
+  let html='<div class="tw-lhd"><span>สินค้า</span><span>ราคา/หน่วย</span><span>จำนวน</span><span style="text-align:right">รวม</span></div>';
+  let grand=0;
+  CATS.forEach(cat=>{
+    if(!byCat[cat.id])return;
+    html+=`<div class="tw-lcat">${cat.icon} ${cat.label}</div>`;
+    byCat[cat.id].forEach(p=>{
+      const sub=(prices[p.id]||0)*(qtys[p.id]||0);grand+=sub;
+      html+=`<div class="tw-lrow">
+        <div class="tw-item-nm"><span>${p.icon}</span><span>${p.name}</span></div>
+        <input class="tw-ninput" type="number" min="0" value="${prices[p.id]}" oninput="setPrice('${p.id}',this.value)"/>
+        <input class="tw-ninput" type="number" min="0" step="1" value="${qtys[p.id]}" oninput="setQty('${p.id}',this.value)"/>
+        <div class="tw-rtotal" id="rt_${p.id}">฿${sub.toLocaleString()}</div>
+      </div>`;
+    });
+  });
+  ledger.innerHTML=html;
+  document.getElementById('grandTotal').textContent='฿ '+grand.toLocaleString();
+}
+
+function setPrice(id,v){prices[id]=parseFloat(v)||0;updateLive(id);}
+function setQty(id,v){qtys[id]=parseFloat(v)||0;updateLive(id);}
+
+function updateLive(id){
+  const el=document.getElementById('rt_'+id);
+  if(el)el.textContent='฿'+((prices[id]||0)*(qtys[id]||0)).toLocaleString();
+  let g=0;products.forEach(p=>{if(sel.has(p.id))g+=(prices[p.id]||0)*(qtys[p.id]||0);});
+  document.getElementById('grandTotal').textContent='฿ '+g.toLocaleString();
+}
+
+function selectAll(){products.forEach(p=>sel.add(p.id));renderPanels();renderLedger();}
+function clearQtys(){products.forEach(p=>qtys[p.id]=0);renderLedger();}
+function resetAll(){sel.clear();products.forEach(p=>{prices[p.id]=p.price;qtys[p.id]=0;});renderPanels();renderLedger();}
+
+document.getElementById('modalBackdrop').addEventListener('click',function(e){
+  if(e.target===this)closeModal();
+});
+
+renderTabs();renderPanels();renderLedger();
+</script>
